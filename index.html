@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>施工写真台帳作成アプリ</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+
+    <!-- Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/ja.js"></script>
+</head>
+
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <h1><i class="fa-solid fa-camera"></i> 施工写真台帳</h1>
+            <div class="header-actions">
+                <button id="theme-toggle" class="btn btn-icon" title="ダークモード切り替え">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+                <button id="preview-btn" class="btn btn-secondary">
+                    <i class="fa-solid fa-eye"></i> プレビュー
+                </button>
+                <button id="print-btn" class="btn btn-primary">
+                    <i class="fa-solid fa-print"></i> 印刷
+                </button>
+            </div>
+        </header>
+
+        <main class="app-content">
+            <!-- Input Section -->
+            <section class="card input-section">
+                <h2><i class="fa-solid fa-pen-to-square"></i> 基本情報（表紙）</h2>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="construction-name">工事名</label>
+                        <input type="text" id="construction-name" placeholder="例：〇〇邸 改修工事">
+                    </div>
+                    <div class="form-group">
+                        <label for="company-name">会社名</label>
+                        <input type="text" id="company-name" placeholder="例：株式会社〇〇建設">
+                    </div>
+                    <div class="form-group">
+                        <label for="construction-date">日付</label>
+                        <input type="text" id="construction-date" placeholder="日付を選択">
+                    </div>
+                </div>
+            </section>
+
+            <!-- Photos Section -->
+            <div id="photo-list" class="photo-list">
+                <!-- Photo entries will be injected here by JS -->
+            </div>
+
+            <div class="actions">
+                <button id="add-entry-btn" class="btn btn-secondary">
+                    <i class="fa-solid fa-plus"></i> 写真セットを追加
+                </button>
+            </div>
+        </main>
+
+        <!-- Preview Modal -->
+        <div id="preview-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2><i class="fa-solid fa-eye"></i> 印刷プレビュー</h2>
+                    <button id="close-preview-btn" class="btn btn-icon"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                <div class="modal-body">
+                    <div id="modal-preview-container" class="preview-container">
+                        <!-- Preview content will be injected here -->
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button id="modal-close-btn" class="btn btn-secondary">閉じる</button>
+                    <button id="modal-save-btn" class="btn btn-primary"><i class="fa-solid fa-file-pdf"></i>
+                        PDFとして保存</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Hidden Preview Area for PDF Generation -->
+        <div id="pdf-preview" class="pdf-preview">
+            <div class="pdf-cover page">
+                <div class="cover-content">
+                    <div class="cover-header">
+                        <h1 class="main-title">施工写真台帳</h1>
+                        <h2 id="preview-title">工事名未入力</h2>
+                    </div>
+                    <div class="cover-details">
+                        <p id="preview-date">日付未入力</p>
+                        <h3 id="preview-company">会社名未入力</h3>
+                    </div>
+                </div>
+            </div>
+            <div id="pdf-pages">
+                <!-- Pages will be injected here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
